@@ -1,0 +1,33 @@
+
+
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between">
+           <h2 class="title"> {{getMovie.title || getMovie.original_title}}</h2>
+            <span class="span"
+             [ngClass]="{
+                   'badge badge-success' : getMovie.vote_average>=7,
+                        'badge badge-warning' : getMovie.vote_average>=5 && getMovie.vote_average<7,
+                        'badge badge-danger' : getMovie.vote_average<=4
+             }
+             "
+             >{{getMovie.vote_average}}</span>
+        </div>
+    </div>
+    <figure>
+        <img src="https://image.tmdb.org/t/p/w500{{
+        getMovie.poster_path
+      }} || https://image.tmdb.org/t/p/w500{{ getMovie.backdrop_path }}
+
+" alt="">
+    </figure>
+    <div class="overview text-center">
+     <h3> {{getMovie.original_title || getMovie.title}}</h3>
+     <p>{{getMovie.overview}}</p>
+     <div class="d-flex justify-content-between p-5">
+        <p> <strong>Language :</strong> {{getMovie.original_language}}</p>
+        <p> <strong> Release Date :</strong> {{getMovie.release_date}}</p>
+     </div>
+    </div>
+</div>

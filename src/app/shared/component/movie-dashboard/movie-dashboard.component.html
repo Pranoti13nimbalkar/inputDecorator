@@ -1,0 +1,10 @@
+
+<!-- https://image.tmdb.org/t/p/{size}{backdrop_path} -->
+
+
+<div class="row">
+   <div class="col-md-4 mb-3" *ngFor="let movie of newMovieArr ; trackBy: trackById">
+      <app-movie-card [getMovie]="movie"></app-movie-card>
+   </div>
+
+</div>

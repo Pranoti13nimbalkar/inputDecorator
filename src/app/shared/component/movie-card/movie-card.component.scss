@@ -1,0 +1,42 @@
+.card{
+    height: 450px;
+    overflow: hidden;
+}
+.card-header{
+    background-color: antiquewhite;
+}
+span{
+    padding: 5px;
+    border-radius: 2px;
+}
+figure img{
+    width: 100%;
+    height: 100%;
+}
+.title{
+    height: 25px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 100px;
+}
+
+.overview{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  background-color: rgb(247, 128, 128);
+  color: black;
+  top:100%;
+  left:0;
+  bottom: 0;
+  opacity: 0;
+  transition: all 0.7s ease-in-out;
+}
+
+.card:hover .overview{
+    top: 30%;
+    opacity: 1;
+    transform: scale(1);
+}

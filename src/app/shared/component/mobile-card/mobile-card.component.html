@@ -1,0 +1,52 @@
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+             <div class="card-body mb-3" [ngClass]="{
+                'notAvailable': !getMobileInfo.isAvailable
+             }">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="img-container" *ngIf="getMobileInfo.image ;else noImg">
+                        <img class="img-fluid"    [src]="getMobileInfo.image" alt="{{getMobileInfo.name}}">
+                    </div>
+                    <ng-template #noImg>
+                        <img class="img-fluid placeholderImg"  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUhIEOpEBie-LYpu0KOJUPokK5A0qM1wj6iw&s" alt="placeholder img">
+                    </ng-template>
+                </div>
+                <div class="col-md-7">
+                   <h1>{{getMobileInfo.name}}
+                    <span [ngClass]="{
+                        'badge badge-success' : getMobileInfo.rating >=5,
+                        'badge badge-warning' : getMobileInfo.rating >4 && getMobileInfo.rating <5,
+                        'badge badge-danger' : getMobileInfo.rating <3
+                    }"
+                    >
+                        {{getMobileInfo.rating}}
+                    </span>
+                </h1>
+                <h2>Features</h2>
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item" *ngFor="let f of getMobileInfo.features">
+                        {{f}}
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-md-2">
+                    <h4>{{getMobileInfo.price | currency: 'INR'}} <strong><span class="text-success">15% OFF</span></strong>
+                    <div><del>{{getMobileInfo.price + getMobileInfo.price *15 | currency: 'INR'}}</del></div>
+                    </h4>
+                    <p class="text-danger"  *ngIf="getMobileInfo.noOfItems < 10"><strong>{{getMobileInfo.noOfItems}} items  Left !!!</strong> </p>
+                    <div class="d-flex justify-content-between">
+                        <button mat-mini-fab color="accent"><mat-icon>add_shopping_cart</mat-icon></button>
+                        <button mat-mini-fab color="warn"><mat-icon>shopping_bag_speed</mat-icon></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="isAvailable" *ngIf="!getMobileInfo.isAvailable"> product is not Available !!!</p>
+        </div>
+      
+    </div>
+</div>

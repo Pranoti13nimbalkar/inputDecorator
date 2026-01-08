@@ -1,0 +1,9 @@
+.card{
+    background-color: antiquewhite;
+    box-shadow: 0 0 10px 5px rgb(241, 243, 215);
+    transition: all 0.7s linear;
+}
+
+.card:hover{
+    transform: translateY(20px);
+}

@@ -1,0 +1,27 @@
+
+.img-container , .placeholderImg{
+    height: 320px;
+    width: 200px;
+  
+}
+img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.isAvailable{
+    color: red;
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+}
+
+.notAvailable{
+    filter: blur(1px) grayscale(1);
+}
